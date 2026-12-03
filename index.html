@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PSAS Bahasa Inggris Kelas X — Online Quiz (Introducing Oneself &amp; Others)</title>
+  <!-- Load Tailwind CSS for responsive layout & utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean, legible modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar for question navigator and review panels */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    /* Smooth card pop animation */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.24s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- App Wrapper -->
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+            X
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-base truncate">PSAS Bahasa Inggris • Kelas X</span>
+              <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                Kurikulum Merdeka
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+              Introducing Oneself &amp; Others • 50 Soal Pilihan Ganda
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Timer (when active), Teacher Mode, Theme Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="headerTimerBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 text-xs sm:text-sm font-semibold tabular-nums">
+            <svg class="w-4 h-4 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="timerDisplay">90:00</span>
+          </div>
+
+          <button
+            type="button"
+            id="teacherModeBtn"
+            onclick="handleTeacherModeClick()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            title="Mode Guru / Kunci Jawaban"
+          >
+            <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+            <span id="teacherModeLabel">Mode Guru</span>
+          </button>
+
+          <button
+            type="button"
+            id="themeToggleBtn"
+            onclick="toggleTheme()"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 transition cursor-pointer"
+            aria-label="Ganti Tema Gelap/Terang"
+            title="Ganti Tema"
+          >
+            <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <!-- ==================== SCREEN 1: LOGIN / START SCREEN ==================== -->
+      <section id="startScreen" class="animate-fade-up">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Hero & Material Overview -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-800 text-white p-6 sm:p-8 shadow-lg shadow-indigo-600/15 relative overflow-hidden">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold tracking-wide mb-4">
+                <span>✨ PENILAIAN SUMATIF AKHIR SEMESTER (PSAS)</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">
+                Introducing Oneself &amp; Others
+              </h1>
+              <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
+                Latihan &amp; evaluasi interaktif Bahasa Inggris Kelas X. Kerjakan <strong>50 soal pilihan ganda</strong> secara santai namun teliti—hasil nilai, rincian per bagian, serta rekap siap kirim ke guru langsung muncul setelah selesai!
+              </p>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="rounded-2xl bg-white/10 backdrop-blur p-3 border border-white/15">
+                  <div class="text-lg sm:text-xl font-extrabold">50</div>
+                  <div class="text-[11px] sm:text-xs text-indigo-100">Butir Soal</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 backdrop-blur p-3 border border-white/15">
+                  <div class="text-lg sm:text-xl font-extrabold">100</div>
+                  <div class="text-[11px] sm:text-xs text-indigo-100">Skor Maksimal</div>
+                </div>
+                <div class="rounded-2xl bg-white/10 backdrop-blur p-3 border border-white/15">
+                  <div class="text-lg sm:text-xl font-extrabold">Easy</div>
+                  <div class="text-[11px] sm:text-xs text-indigo-100">Tingkat Kesulitan</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Sections Card -->
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+              <h2 class="text-base font-bold text-slate-900 dark:text-white mb-4">Struktur Materi Ujian</h2>
+              <div class="space-y-3">
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">A</span>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Part A: Vocabulary (No. 1–17 • 17 Soal)</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Identitas diri, hobi, profesi, asal/domisili, kata sifat dasar, dan kosakata perkenalan.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50">
+                  <span class="w-9 h-9 rounded-xl bg-sky-600 text-white font-bold text-sm flex items-center justify-center shrink-0">B</span>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Part B: Expression (No. 18–34 • 17 Soal)</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Ungkapan memperkenalkan diri, memperkenalkan orang lain, bertanya, dan merespons sopan.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/50">
+                  <span class="w-9 h-9 rounded-xl bg-violet-600 text-white font-bold text-sm flex items-center justify-center shrink-0">C</span>
+                  <div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white">Part C: Conversation (No. 35–50 • 16 Soal)</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Pemahaman 2 teks dialog pendek (No. 35–42) dan melengkapi percakapan singkat (No. 43–50).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Student Form Card -->
+          <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+            <div class="mb-5">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Identitas Peserta</span>
+              <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">Mulai Kerjakan Kuis</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Isi nama lengkap dan kelas terlebih dahulu agar rekap nilai tercatat dengan jelas.
+              </p>
+            </div>
+
+            <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-medium"></div>
+
+            <form id="studentStartForm" onsubmit="startQuiz(event)" class="space-y-4">
+              <div>
+                <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Nama Lengkap <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="studentNameInput"
+                  placeholder="Contoh: Aulia Rahmawati"
+                  autocomplete="name"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm"
+                />
+              </div>
+
+              <div>
+                <label for="studentClassSelect" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                  Kelas <span class="text-rose-500">*</span>
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <select
+                    id="studentClassSelect"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm"
+                  >
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="X-1">X-1</option>
+                    <option value="X-2">X-2</option>
+                    <option value="X-3">X-3</option>
+                    <option value="X-4">X-4</option>
+                    <option value="X-5">X-5</option>
+                    <option value="X-6">X-6</option>
+                    <option value="X-7">X-7</option>
+                    <option value="X-8">X-8</option>
+                    <option value="Lainnya">Lainnya (Ketik manual)</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="studentCustomClassInput"
+                    placeholder="Ketik kelas (mis. X MIPA 1)"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition text-sm"
+                  />
+                </div>
+              </div>
+
+              <!-- Optional Timer Setting -->
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Timer Waktu Kuis</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">Opsional (90 menit) • tetap bisa submit kapan saja</div>
+                </div>
+                <label class="inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="enableTimerCheckbox" checked class="sr-only peer" />
+                  <div class="w-11 h-6 bg-slate-300 dark:bg-slate-600 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-indigo-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600 relative"></div>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-600/20 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Mulai Kuis (50 Soal)</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span>Setiap soal bernilai <strong>2 poin</strong></span>
+              <span>PIN Guru default: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-semibold">1234</code></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: ACTIVE QUIZ SCREEN ==================== -->
+      <section id="quizScreen" class="hidden space-y-5 animate-fade-up">
+        <!-- Student Info & Progress Banner -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                👤 <span id="activeStudentName">Siswa</span>
+              </span>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                Kelas: <span id="activeStudentClass" class="ml-1 font-bold">-</span>
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
+              Terjawab: <span id="answeredCountText" class="text-indigo-600 dark:text-indigo-400 font-extrabold">0</span> / 50 Soal
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div
+              id="progressBarFill"
+              class="h-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-500 transition-all duration-300"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Section Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Bagian Soal">
+            <button
+              type="button"
+              data-filter="ALL"
+              onclick="setSectionFilter('ALL')"
+              class="section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-indigo-600 text-white shadow-sm"
+            >
+              Semua (50)
+            </button>
+            <button
+              type="button"
+              data-filter="A"
+              onclick="setSectionFilter('A')"
+              class="section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+            >
+              Part A: Vocabulary (1–17)
+            </button>
+            <button
+              type="button"
+              data-filter="B"
+              onclick="setSectionFilter('B')"
+              class="section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+            >
+              Part B: Expression (18–34)
+            </button>
+            <button
+              type="button"
+              data-filter="C"
+              onclick="setSectionFilter('C')"
+              class="section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400"
+            >
+              Part C: Conversation (35–50)
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="toggleDisplayMode()"
+              id="displayModeBtn"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
+            >
+              Tampilan: Per Soal
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Grid: Main Question Card(s) + Question Navigator Sidebar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Question Area -->
+          <div class="lg:col-span-8 space-y-4">
+            <div id="questionsContainer" class="space-y-4"></div>
+
+            <!-- Single-Question Prev / Next Controls -->
+            <div id="singleNavBar" class="flex items-center justify-between gap-3 pt-2">
+              <button
+                type="button"
+                id="prevQuestionBtn"
+                onclick="stepQuestion(-1)"
+                class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm text-slate-700 dark:text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-2 cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span>Sebelumnya</span>
+              </button>
+
+              <button
+                type="button"
+                id="nextQuestionBtn"
+                onclick="stepQuestion(1)"
+                class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none font-bold text-sm text-white shadow-sm transition flex items-center gap-2 cursor-pointer"
+              >
+                <span>Soal Berikutnya</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigator Grid & Submit Card -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Navigasi Nomor Soal</h3>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Klik nomor untuk lompat</span>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 dark:text-slate-400 mb-3.5">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Dijawab
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded ring-2 ring-amber-500 bg-amber-50 dark:bg-amber-950/50 inline-block"></span> Aktif
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span> Belum
+                </span>
+              </div>
+
+              <!-- 1-50 Jump Grid -->
+              <div id="questionNavigatorGrid" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-64 overflow-y-auto pr-1"></div>
+
+              <!-- Inline Warning / Confirmation Banner -->
+              <div id="submitWarningBanner" class="hidden mt-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-xs text-amber-900 dark:text-amber-200 space-y-2.5">
+                <p id="submitWarningText" class="font-medium leading-relaxed"></p>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="finalizeSubmission()"
+                    class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition cursor-pointer"
+                  >
+                    Ya, Kumpulkan Sekarang
+                  </button>
+                  <button
+                    type="button"
+                    onclick="hideSubmitWarning()"
+                    class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 font-semibold text-xs text-slate-700 dark:text-slate-200 transition cursor-pointer"
+                  >
+                    Periksa Lagi
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                id="submitQuizBtn"
+                onclick="requestSubmitQuiz()"
+                class="mt-4 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm shadow-md shadow-emerald-600/20 active:scale-[0.99] transition cursor-pointer"
+              >
+                Kumpulkan Jawaban (Submit)
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: RESULTS & REVIEW SCREEN ==================== -->
+      <section id="resultScreen" class="hidden space-y-6 animate-fade-up">
+        <!-- Score Hero Card -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800">
+                <span>🎉 Kuis Selesai Dikerjakan</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                Hasil PSAS Bahasa Inggris
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Peserta: <strong id="resultStudentName" class="text-slate-900 dark:text-white">-</strong> •
+                Kelas: <strong id="resultStudentClass" class="text-slate-900 dark:text-white">-</strong> •
+                Benar: <strong id="resultCorrectCount" class="text-emerald-600 dark:text-emerald-400">0</strong>/50 soal
+              </p>
+            </div>
+
+            <div class="flex items-center gap-4 self-start lg:self-center bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl px-6 py-4 shadow-md shadow-indigo-600/20">
+              <div>
+                <div class="text-xs uppercase tracking-wider text-indigo-100 font-semibold">Nilai Akhir</div>
+                <div class="text-4xl sm:text-5xl font-black tabular-nums leading-none mt-1">
+                  <span id="finalScoreText">0</span><span class="text-lg font-bold text-indigo-200">/100</span>
+                </div>
+              </div>
+              <div class="pl-4 border-l border-white/20">
+                <div id="gradeBadgeText" class="text-base sm:text-lg font-extrabold">Sangat Baik</div>
+                <div id="gradeSubText" class="text-xs text-indigo-100">Introducing Oneself &amp; Others</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Breakdown Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50">
+              <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase">Part A: Vocabulary (1–17)</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">
+                <span id="scorePartA">0</span><span class="text-sm font-semibold text-slate-500">/34 pts</span>
+              </div>
+              <div id="countPartA" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">0 dari 17 benar</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/70 dark:border-sky-800/50">
+              <div class="text-xs font-bold text-sky-700 dark:text-sky-300 uppercase">Part B: Expression (18–34)</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">
+                <span id="scorePartB">0</span><span class="text-sm font-semibold text-slate-500">/34 pts</span>
+              </div>
+              <div id="countPartB" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">0 dari 17 benar</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/50">
+              <div class="text-xs font-bold text-violet-700 dark:text-violet-300 uppercase">Part C: Conversation (35–50)</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">
+                <span id="scorePartC">0</span><span class="text-sm font-semibold text-slate-500">/32 pts</span>
+              </div>
+              <div id="countPartC" class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">0 dari 16 benar</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Copy Summary for Teacher, Retake -->
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="copySummaryBtn"
+              onclick="copySummaryForTeacher()"
+              class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+              </svg>
+              <span id="copySummaryLabel">Copy Summary for Teacher</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="retakeQuiz()"
+              class="px-5 py-3 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-800 dark:text-slate-200 font-bold text-sm transition cursor-pointer"
+            >
+              Kerjakan Ulang
+            </button>
+          </div>
+
+          <!-- Copy Feedback Banner -->
+          <div id="copyFeedbackBox" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm font-medium">
+            ✅ Ringkasan hasil berhasil disalin ke clipboard! Silakan tempel (<em>Paste</em>) langsung ke WhatsApp atau Google Classroom guru.
+          </div>
+        </div>
+
+        <!-- Item-by-Item Review -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Pembahasan &amp; Review Per Soal (1–50)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Lihat jawaban kamu dibandingkan dengan kunci jawaban yang benar.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-review-filter="ALL"
+                onclick="setReviewFilter('ALL')"
+                class="review-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+              >
+                Semua (50)
+              </button>
+              <button
+                type="button"
+                data-review-filter="WRONG"
+                onclick="setReviewFilter('WRONG')"
+                class="review-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer"
+              >
+                Perlu Diperbaiki
+              </button>
+              <button
+                type="button"
+                data-review-filter="CORRECT"
+                onclick="setReviewFilter('CORRECT')"
+                class="review-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer"
+              >
+                Benar
+              </button>
+            </div>
+          </div>
+
+          <div id="reviewListContainer" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: TEACHER / ANSWER KEY MODE ==================== -->
+      <section id="teacherScreen" class="hidden space-y-6 animate-fade-up">
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+              🔑 Mode Guru • Kunci Jawaban Lengkap
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">
+              Kunci Jawaban PSAS Bahasa Inggris Kelas X (50 Soal)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Materi: Introducing Oneself &amp; Others • Bobot: 2 poin/soal (Total 100 poin).
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="exitTeacherMode()"
+            class="px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs sm:text-sm hover:opacity-90 transition cursor-pointer shrink-0"
+          >
+            Keluar Mode Guru
+          </button>
+        </div>
+
+        <div id="teacherKeyContainer" class="space-y-4"></div>
+      </section>
+    </main>
+
+    <!-- Teacher PIN Modal -->
+    <div id="teacherPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xl animate-fade-up">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Akses Mode Guru</h3>
+          <button
+            type="button"
+            onclick="closeTeacherPinModal()"
+            class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+          Masukkan PIN Guru untuk membuka kunci jawaban lengkap (PIN default: <code class="font-bold">1234</code>).
+        </p>
+
+        <div id="pinErrorMsg" class="hidden mb-3 p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+          PIN salah! Silakan coba lagi (PIN default: 1234).
+        </div>
+
+        <form onsubmit="verifyTeacherPin(event)" class="space-y-3">
+          <input
+            type="password"
+            id="teacherPinInput"
+            inputmode="numeric"
+            maxlength="8"
+            placeholder="Masukkan PIN (1234)"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onclick="closeTeacherPinModal()"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+            >
+              Buka Kunci Jawaban
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      PSAS Bahasa Inggris Kelas X • Topik: Introducing Oneself &amp; Others • 50 Soal Pilihan Ganda
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT 50 QUESTIONS DATA (PART A: 1-17, PART B: 18-34, PART C: 35-50)
+    // =========================================================================
+    const DIALOGUES = {
+      d1: {
+        title: "Dialogue 1 (Questions 35–38)",
+        lines: [
+          { speaker: "Lala", text: "Hi, I'm Lala. Are you a new student here?" },
+          { speaker: "Rani", text: "Hi, Lala! Yes, I am. My name is Rani." },
+          { speaker: "Lala", text: "Nice to meet you, Rani. Where do you live?" },
+          { speaker: "Rani", text: "I live on Jalan Kenanga. How about you?" },
+          { speaker: "Lala", text: "I live near the school." }
+        ]
+      },
+      d2: {
+        title: "Dialogue 2 (Questions 39–42)",
+        lines: [
+          { speaker: "Bima", text: "Good afternoon, Pak Andi. This is my older brother, Gilang." },
+          { speaker: "Mr. Andi", text: "Good afternoon, Bima. Nice to meet you, Gilang." },
+          { speaker: "Gilang", text: "Nice to meet you too, Sir." },
+          { speaker: "Mr. Andi", text: "Do you also go to this school, Gilang?" },
+          { speaker: "Gilang", text: "No, Sir. I'm in college now." }
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      // Part A: Vocabulary (1-17)
+      { id: 1, part: "A", partLabel: "Part A: Vocabulary", prompt: 'My name is Raka. My ______ is 15 years old.', options: { A: "hobby", B: "age", C: "address", D: "school" }, answer: "B" },
+      { id: 2, part: "A", partLabel: "Part A: Vocabulary", prompt: "Sarah comes from Bandung. Her ______ is Indonesian.", options: { A: "nationality", B: "occupation", C: "nickname", D: "favorite food" }, answer: "A" },
+      { id: 3, part: "A", partLabel: "Part A: Vocabulary", prompt: "I love taking photos of mountains and beaches. My main ______ is photography.", options: { A: "skill", B: "hobby", C: "major", D: "grade" }, answer: "B" },
+      { id: 4, part: "A", partLabel: "Part A: Vocabulary", prompt: 'Please write your ______ on the registration form, such as "Jl. Merdeka No. 12".', options: { A: "name", B: "age", C: "address", D: "hobby" }, answer: "C" },
+      { id: 5, part: "A", partLabel: "Part A: Vocabulary", prompt: 'You can call me "Dina" instead of "Adinda". "Dina" is my ______.', options: { A: "surname", B: "nickname", C: "title", D: "birthplace" }, answer: "B" },
+      { id: 6, part: "A", partLabel: "Part A: Vocabulary", prompt: "Mr. Hendra teaches English at high school. His ______ is a teacher.", options: { A: "hobby", B: "nationality", C: "occupation", D: "hometown" }, answer: "C" },
+      { id: 7, part: "A", partLabel: "Part A: Vocabulary", prompt: "I was born in Sukabumi, so Sukabumi is my ______.", options: { A: "birthplace", B: "school", C: "major", D: "interest" }, answer: "A" },
+      { id: 8, part: "A", partLabel: "Part A: Vocabulary", prompt: 'We are in the tenth grade. In English, "kelas sepuluh" is ______.', options: { A: "eighth grade", B: "ninth grade", C: "tenth grade", D: "eleventh grade" }, answer: "C" },
+      { id: 9, part: "A", partLabel: "Part A: Vocabulary", prompt: 'Tono is very ______; he always says "good morning" and smiles to everyone.', options: { A: "shy", B: "friendly", C: "lazy", D: "angry" }, answer: "B" },
+      { id: 10, part: "A", partLabel: "Part A: Vocabulary", prompt: '"What is your ______?" "I am a student at SMAN 1."', options: { A: "hobby", B: "status", C: "age", D: "color" }, answer: "B" },
+      { id: 11, part: "A", partLabel: "Part A: Vocabulary", prompt: "My sister is a ______; she helps sick people at the hospital.", options: { A: "nurse", B: "chef", C: "pilot", D: "farmer" }, answer: "A" },
+      { id: 12, part: "A", partLabel: "Part A: Vocabulary", prompt: '"Where do you ______?" "I live near the city park."', options: { A: "play", B: "live", C: "cook", D: "meet" }, answer: "B" },
+      { id: 13, part: "A", partLabel: "Part A: Vocabulary", prompt: "A person who likes reading novels and comics enjoys ______.", options: { A: "swimming", B: "reading", C: "cycling", D: "singing" }, answer: "B" },
+      { id: 14, part: "A", partLabel: "Part A: Vocabulary", prompt: 'The word "siblings" in a family profile means ______.', options: { A: "neighbors", B: "brothers and sisters", C: "teachers and friends", D: "parents and uncles" }, answer: "B" },
+      { id: 15, part: "A", partLabel: "Part A: Vocabulary", prompt: '"Nice to ______ you" is a common phrase when meeting someone for the first time.', options: { A: "eat", B: "meet", C: "buy", D: "drive" }, answer: "B" },
+      { id: 16, part: "A", partLabel: "Part A: Vocabulary", prompt: "Which word refers to a person's family name?", options: { A: "First name", B: "Surname", C: "Hobby", D: "Age" }, answer: "B" },
+      { id: 17, part: "A", partLabel: "Part A: Vocabulary", prompt: "Bayu is interested in ______; he likes editing short videos on his phone.", options: { A: "video editing", B: "gardening", C: "fishing", D: "sewing" }, answer: "A" },
+
+      // Part B: Expression (18-34)
+      { id: 18, part: "B", partLabel: "Part B: Expression", prompt: "Which expression is used to introduce yourself to a new classmate?", options: { A: "Let me introduce my brother.", B: "Hi, my name is Dimas. I'm new here.", C: "This is my friend, Sinta.", D: "Have you met Anton?" }, answer: "B" },
+      { id: 19, part: "B", partLabel: "Part B: Expression", prompt: "Which expression is used to introduce another person?", options: { A: "I'd like to introduce myself.", B: "Allow me to introduce my cousin, Tari.", C: "I am sixteen years old.", D: "My name is Kevin." }, answer: "B" },
+      { id: 20, part: "B", partLabel: "Part B: Expression", prompt: 'When someone says, "Nice to meet you," the best response is ______.', options: { A: "You're welcome.", B: "Nice to meet you, too.", C: "I'm sorry.", D: "See you later." }, answer: "B" },
+      { id: 21, part: "B", partLabel: "Part B: Expression", prompt: '"How do you ______ your name?" "B-A-Y-U."', options: { A: "tell", B: "spell", C: "call", D: "speak" }, answer: "B" },
+      { id: 22, part: "B", partLabel: "Part B: Expression", prompt: "Which sentence is polite for starting a self-introduction in front of the class?", options: { A: "Hey you, listen to me!", B: "Good morning, everyone. I'd like to introduce myself.", C: "I don't want to talk now.", D: "Who are you?" }, answer: "B" },
+      { id: 23, part: "B", partLabel: "Part B: Expression", prompt: "To ask someone's name politely, you say ______.", options: { A: "What's your name, please?", B: "Where are you going?", C: "How old are you?", D: "What do you do?" }, answer: "A" },
+      { id: 24, part: "B", partLabel: "Part B: Expression", prompt: '"This is my classmate, Aldi." The word "This is..." is used to ______.', options: { A: "say goodbye", B: "introduce someone", C: "apologize", D: "ask for help" }, answer: "B" },
+      { id: 25, part: "B", partLabel: "Part B: Expression", prompt: "Which expression shows where you are from?", options: { A: "I come from Bogor.", B: "I like fried rice.", C: "I have two brothers.", D: "My phone number is..." }, answer: "A" },
+      { id: 26, part: "B", partLabel: "Part B: Expression", prompt: '"Pleased to meet you, Maya." The word "pleased" here means ______.', options: { A: "tired", B: "glad/happy", C: "bored", D: "sad" }, answer: "B" },
+      { id: 27, part: "B", partLabel: "Part B: Expression", prompt: "If you want to introduce your friend to your mother, you say ______.", options: { A: "Mom, this is my friend, Nisa.", B: "Mom, what is your hobby?", C: "Mom, I am a student.", D: "Mom, nice to meet you." }, answer: "A" },
+      { id: 28, part: "B", partLabel: "Part B: Expression", prompt: '"May I introduce myself? My name is Putri." This expression is slightly ______.', options: { A: "rude", B: "formal/polite", C: "angry", D: "careless" }, answer: "B" },
+      { id: 29, part: "B", partLabel: "Part B: Expression", prompt: "Which question asks about a person's hobby?", options: { A: "Where do you live?", B: "What do you like to do in your free time?", C: "When is your birthday?", D: "How many brothers do you have?" }, answer: "B" },
+      { id: 30, part: "B", partLabel: "Part B: Expression", prompt: '"Let me introduce you to Mr. Rudi." This sentence is appropriate when introducing someone to ______.', options: { A: "a teacher or older person", B: "an empty room", C: "a pet", D: "yourself" }, answer: "A" },
+      { id: 31, part: "B", partLabel: "Part B: Expression", prompt: 'What is a natural reply to "Where are you from?"', options: { A: "I am fifteen.", B: "I am from Cianjur.", C: "My name is Tari.", D: "I like swimming." }, answer: "B" },
+      { id: 32, part: "B", partLabel: "Part B: Expression", prompt: '"I\'m sorry, I didn\'t catch your name." You say this when you ______.', options: { A: "forget to say goodbye", B: "didn't hear someone's name clearly", C: "want to go home", D: "finish your speech" }, answer: "B" },
+      { id: 33, part: "B", partLabel: "Part B: Expression", prompt: "Which expression introduces a new friend in a casual way?", options: { A: "I formally present...", B: "Hey, this is my buddy, Reza.", C: "May I have your attention...", D: "Ladies and gentlemen..." }, answer: "B" },
+      { id: 34, part: "B", partLabel: "Part B: Expression", prompt: 'Complete the expression: "Hello, ______ is Fahmi."', options: { A: "my name", B: "her name", C: "their name", D: "his name" }, answer: "A" },
+
+      // Part C: Conversation (35-50)
+      { id: 35, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d1", prompt: "Who is the new student?", options: { A: "Lala", B: "Rani", C: "Both Lala and Rani", D: "Neither of them" }, answer: "B" },
+      { id: 36, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d1", prompt: "Where does Rani live?", options: { A: "Near the school", B: "On Jalan Kenanga", C: "In another city", D: "The dialogue does not say" }, answer: "B" },
+      { id: 37, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d1", prompt: "How does Lala greet Rani as a new acquaintance?", options: { A: "Good night, Rani.", B: "Nice to meet you, Rani.", C: "Goodbye, Rani.", D: "I am sorry, Rani." }, answer: "B" },
+      { id: 38, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d1", prompt: "Where does Lala live?", options: { A: "On Jalan Kenanga", B: "Near the school", C: "Near the train station", D: "In Bandung" }, answer: "B" },
+
+      { id: 39, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d2", prompt: "Who is Gilang?", options: { A: "Mr. Andi's son", B: "Bima's older brother", C: "Bima's classmate", D: "A school guard" }, answer: "B" },
+      { id: 40, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d2", prompt: "What is Gilang's status?", options: { A: "A high school student", B: "A college student", C: "A teacher", D: "A doctor" }, answer: "B" },
+      { id: 41, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d2", prompt: "How does Gilang address Mr. Andi politely?", options: { A: "Bro", B: "Sir", C: "Buddy", D: "Dude" }, answer: "B" },
+      { id: 42, part: "C", partLabel: "Part C: Conversation", dialogueKey: "d2", prompt: "When does the conversation take place?", options: { A: "In the afternoon", B: "In the morning", C: "At midnight", D: "On Sunday evening" }, answer: "A" },
+
+      { id: 43, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: Hello! My name is Fajar. ______?", "B: Hi, Fajar. I'm Salsa."], prompt: "Complete the short dialogue:", options: { A: "How old are you", B: "What's your name", C: "Where do you work", D: "What's your hobby" }, answer: "B" },
+      { id: 44, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: ______?", "B: I like playing badminton and listening to music."], prompt: "Complete the short dialogue:", options: { A: "What are your hobbies", B: "Where are you from", C: "Who is your friend", D: "How do you go to school" }, answer: "A" },
+      { id: 45, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: Do you know Bagas?", "B: No, I don't.", "A: ______, Bagas. This is Tia."], prompt: "Complete the short dialogue:", options: { A: "Bagas, meet Tia", B: "Goodbye, Bagas", C: "Sorry, Bagas", D: "Thank you, Bagas" }, answer: "A" },
+      { id: 46, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: How old are you, Nino?", "B: ______."], prompt: "Complete the short dialogue:", options: { A: "I live in Garut", B: "I am fifteen years old", C: "My name is Nino", D: "I like basketball" }, answer: "B" },
+      { id: 47, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: Where is Dika from?", "B: ______ from Sukabumi."], prompt: "Complete the short dialogue:", options: { A: "She's", B: "He's", C: "They're", D: "I'm" }, answer: "B" },
+      { id: 48, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: This is my cousin, Maya. She loves painting.", "B: Hi, Maya! ______ drawing too."], prompt: "Complete the short dialogue:", options: { A: "I also like", B: "She is", C: "You are", D: "They like" }, answer: "A" },
+      { id: 49, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: It's nice talking to you, Leo. See you tomorrow!", "B: ______. See you!"], prompt: "Complete the short dialogue:", options: { A: "You too", B: "Never mind", C: "I don't know", D: "No problem" }, answer: "A" },
+      { id: 50, part: "C", partLabel: "Part C: Conversation", shortDialogue: ["A: May I know your ______?", "B: Sure, it's 0812-3456-7890."], prompt: "Complete the short dialogue:", options: { A: "phone number", B: "favorite food", C: "birth date", D: "school name" }, answer: "A" }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const TEACHER_PIN = "1234";
+    const TOTAL_SECONDS = 90 * 60; // 90 minutes
+
+    const state = {
+      screen: "start", // "start" | "quiz" | "result" | "teacher"
+      previousScreenBeforeTeacher: "start",
+      studentName: "",
+      studentClass: "",
+      answers: {}, // { [questionId]: "A" | "B" | "C" | "D" }
+      currentIndex: 0, // index in QUESTIONS (0..49)
+      sectionFilter: "ALL", // "ALL" | "A" | "B" | "C"
+      displayMode: "single", // "single" | "section-all"
+      reviewFilter: "ALL", // "ALL" | "WRONG" | "CORRECT"
+      timerEnabled: true,
+      remainingSeconds: TOTAL_SECONDS,
+      timerInterval: null,
+      lastSummaryText: ""
+    };
+
+    // =========================================================================
+    // 3. THEME & INITIALIZATION
+    // =========================================================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem("psas_en_theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const root = document.documentElement;
+      const sunIcon = document.getElementById("sunIcon");
+      const moonIcon = document.getElementById("moonIcon");
+      if (isDark) {
+        root.classList.add("dark");
+        sunIcon.classList.remove("hidden");
+        moonIcon.classList.add("hidden");
+      } else {
+        root.classList.remove("dark");
+        sunIcon.classList.add("hidden");
+        moonIcon.classList.remove("hidden");
+      }
+      localStorage.setItem("psas_en_theme", isDark ? "dark" : "light");
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(!isDark);
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & SCREEN MANAGEMENT
+    // =========================================================================
+    function showScreen(targetScreen) {
+      state.screen = targetScreen;
+      document.getElementById("startScreen").classList.toggle("hidden", targetScreen !== "start");
+      document.getElementById("quizScreen").classList.toggle("hidden", targetScreen !== "quiz");
+      document.getElementById("resultScreen").classList.toggle("hidden", targetScreen !== "result");
+      document.getElementById("teacherScreen").classList.toggle("hidden", targetScreen !== "teacher");
+
+      const timerBadge = document.getElementById("headerTimerBadge");
+      const showTimer = targetScreen === "quiz" && state.timerEnabled;
+      timerBadge.classList.toggle("hidden", !showTimer);
+      timerBadge.classList.toggle("flex", showTimer);
+
+      const teacherBtn = document.getElementById("teacherModeBtn");
+      const teacherLabel = document.getElementById("teacherModeLabel");
+      if (targetScreen === "teacher") {
+        teacherLabel.textContent = "Kunci Aktif";
+        teacherBtn.classList.add("ring-2", "ring-amber-400");
+      } else {
+        teacherLabel.textContent = "Mode Guru";
+        teacherBtn.classList.remove("ring-2", "ring-amber-400");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 5. START QUIZ & TIMER LOGIC
+    // =========================================================================
+    function startQuiz(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("studentNameInput").value.trim();
+      const classSelect = document.getElementById("studentClassSelect").value;
+      const customClassInput = document.getElementById("studentCustomClassInput").value.trim();
+      const finalClass = classSelect === "Lainnya" ? customClassInput : (customClassInput || classSelect);
+      const errorBox = document.getElementById("loginErrorBox");
+
+      if (!nameInput) {
+        errorBox.textContent = "Silakan isi Nama Lengkap terlebih dahulu sebelum memulai kuis.";
+        errorBox.classList.remove("hidden");
+        document.getElementById("studentNameInput").focus();
+        return;
+      }
+      if (!finalClass) {
+        errorBox.textContent = "Silakan pilih atau ketik Kelas kamu (contoh: X-1) sebelum memulai.";
+        errorBox.classList.remove("hidden");
+        document.getElementById("studentClassSelect").focus();
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      state.studentName = nameInput;
+      state.studentClass = finalClass;
+      state.answers = {};
+      state.currentIndex = 0;
+      state.sectionFilter = "ALL";
+      state.displayMode = "single";
+      state.timerEnabled = document.getElementById("enableTimerCheckbox").checked;
+      state.remainingSeconds = TOTAL_SECONDS;
+
+      document.getElementById("activeStudentName").textContent = state.studentName;
+      document.getElementById("activeStudentClass").textContent = state.studentClass;
+      document.getElementById("displayModeBtn").textContent = "Tampilan: Per Soal";
+
+      startTimer();
+      showScreen("quiz");
+      renderQuizUI();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      if (!state.timerEnabled) return;
+      state.timerInterval = setInterval(() => {
+        if (state.screen !== "quiz") return;
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
+          finalizeSubmission();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.remainingSeconds / 60);
+      const secs = state.remainingSeconds % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timerDisplay").textContent = formatted;
+    }
+
+    // =========================================================================
+    // 6. QUIZ RENDERING, NAVIGATION & ANSWER SELECTION
+    // =========================================================================
+    function getFilteredQuestions() {
+      if (state.sectionFilter === "ALL") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.part === state.sectionFilter);
+    }
+
+    function setSectionFilter(filterKey) {
+      state.sectionFilter = filterKey;
+      document.querySelectorAll(".section-tab").forEach((btn) => {
+        const active = btn.getAttribute("data-filter") === filterKey;
+        btn.className = active
+          ? "section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-indigo-600 text-white shadow-sm"
+          : "section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400";
+      });
+
+      const filtered = getFilteredQuestions();
+      const currentQ = QUESTIONS[state.currentIndex];
+      if (!filtered.some((q) => q.id === currentQ.id) && filtered.length > 0) {
+        state.currentIndex = filtered[0].id - 1;
+      }
+      renderQuizUI();
+    }
+
+    function toggleDisplayMode() {
+      state.displayMode = state.displayMode === "single" ? "section-all" : "single";
+      document.getElementById("displayModeBtn").textContent =
+        state.displayMode === "single" ? "Tampilan: Per Soal" : "Tampilan: Semua di Bagian";
+      renderQuizUI();
+    }
+
+    function jumpToQuestion(questionId) {
+      const idx = QUESTIONS.findIndex((q) => q.id === questionId);
+      if (idx === -1) return;
+      const q = QUESTIONS[idx];
+      if (state.sectionFilter !== "ALL" && state.sectionFilter !== q.part) {
+        state.sectionFilter = "ALL";
+        document.querySelectorAll(".section-tab").forEach((btn) => {
+          const active = btn.getAttribute("data-filter") === "ALL";
+          btn.className = active
+            ? "section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-indigo-600 text-white shadow-sm"
+            : "section-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400";
+        });
+      }
+      state.currentIndex = idx;
+      renderQuizUI();
+      if (state.displayMode === "section-all") {
+        const el = document.getElementById(`q-card-${questionId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function stepQuestion(delta) {
+      const filtered = getFilteredQuestions();
+      const pos = filtered.findIndex((q) => q.id === QUESTIONS[state.currentIndex].id);
+      const nextPos = pos + delta;
+      if (nextPos >= 0 && nextPos < filtered.length) {
+        state.currentIndex = filtered[nextPos].id - 1;
+        renderQuizUI();
+      }
+    }
+
+    function selectOption(questionId, optionKey) {
+      state.answers[questionId] = optionKey;
+      hideSubmitWarning();
+      updateProgressUI();
+      renderNavigatorGrid();
+
+      if (state.displayMode === "single") {
+        renderQuestionsContainer();
+      } else {
+        // Update option styles inside that card smoothly
+        const card = document.getElementById(`q-card-${questionId}`);
+        if (card) {
+          card.querySelectorAll(".option-btn").forEach((btn) => {
+            const opt = btn.getAttribute("data-opt");
+            applyOptionButtonStyle(btn, opt === optionKey);
+          });
+        }
+      }
+    }
+
+    function applyOptionButtonStyle(btn, isSelected) {
+      if (isSelected) {
+        btn.className =
+          "option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/90 dark:bg-indigo-950/60 text-slate-900 dark:text-white transition flex items-center gap-3.5 cursor-pointer shadow-xs";
+      } else {
+        btn.className =
+          "option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-600 hover:bg-indigo-50/40 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 transition flex items-center gap-3.5 cursor-pointer";
+      }
+    }
+
+    function buildDialogueHtml(q) {
+      if (q.dialogueKey && DIALOGUES[q.dialogueKey]) {
+        const d = DIALOGUES[q.dialogueKey];
+        const linesHtml = d.lines
+          .map(
+            (l) =>
+              `<p class="text-xs sm:text-sm leading-relaxed"><strong class="text-indigo-700 dark:text-indigo-300">${escapeHtml(l.speaker)}:</strong> <span class="text-slate-700 dark:text-slate-200">${escapeHtml(l.text)}</span></p>`
+          )
+          .join("");
+        return `
+          <div class="mb-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/90 dark:border-slate-700 space-y-1.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300 mb-1.5">📖 ${escapeHtml(d.title)}</div>
+            ${linesHtml}
+          </div>
+        `;
+      }
+      if (q.shortDialogue && Array.isArray(q.shortDialogue)) {
+        const linesHtml = q.shortDialogue
+          .map((line) => `<p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">${escapeHtml(line)}</p>`)
+          .join("");
+        return `
+          <div class="mb-4 p-3.5 rounded-2xl bg-violet-50/60 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/50 space-y-1">
+            ${linesHtml}
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function buildQuestionCardHtml(q) {
+      const selectedOpt = state.answers[q.id] || null;
+      const badgeColor =
+        q.part === "A"
+          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+          : q.part === "B"
+          ? "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300"
+          : "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300";
+
+      const optionsHtml = ["A", "B", "C", "D"]
+        .map((optKey) => {
+          const isSelected = selectedOpt === optKey;
+          const badgeStyle = isSelected
+            ? "bg-indigo-600 text-white border-indigo-600"
+            : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600";
+          const cardStyle = isSelected
+            ? "border-2 border-indigo-600 bg-indigo-50/90 dark:bg-indigo-950/60 text-slate-900 dark:text-white shadow-xs"
+            : "border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 hover:border-indigo-400 dark:hover:border-indigo-600 hover:bg-indigo-50/40 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200";
+
+          return `
+            <button
+              type="button"
+              data-opt="${optKey}"
+              onclick="selectOption(${q.id}, '${optKey}')"
+              class="option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border transition flex items-center gap-3.5 cursor-pointer ${cardStyle}"
+            >
+              <span class="w-8 h-8 rounded-xl border font-bold text-xs sm:text-sm flex items-center justify-center shrink-0 ${badgeStyle}">${optKey}</span>
+              <span class="text-sm sm:text-[15px] font-medium leading-snug">${escapeHtml(q.options[optKey])}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      return `
+        <article id="q-card-${q.id}" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm animate-fade-up">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white font-extrabold text-xs sm:text-sm">
+                Soal #${q.id}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${badgeColor}">
+                ${escapeHtml(q.partLabel)}
+              </span>
+            </div>
+            <span class="text-xs font-semibold ${selectedOpt ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}">
+              ${selectedOpt ? `Terjawab (${selectedOpt})` : "Belum dijawab"}
+            </span>
+          </div>
+
+          ${buildDialogueHtml(q)}
+
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed mb-5">
+            ${escapeHtml(q.prompt)}
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${optionsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestionsContainer() {
+      const container = document.getElementById("questionsContainer");
+      const filtered = getFilteredQuestions();
+      const singleNavBar = document.getElementById("singleNavBar");
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-white dark:bg-slate-900 text-center text-sm text-slate-500">Tidak ada soal pada filter ini.</div>`;
+        singleNavBar.classList.add("hidden");
+        return;
+      }
+
+      if (state.displayMode === "single") {
+        singleNavBar.classList.remove("hidden");
+        const activeQ = filtered.find((q) => q.id === QUESTIONS[state.currentIndex].id) || filtered[0];
+        state.currentIndex = activeQ.id - 1;
+        container.innerHTML = buildQuestionCardHtml(activeQ);
+
+        const pos = filtered.findIndex((q) => q.id === activeQ.id);
+        document.getElementById("prevQuestionBtn").disabled = pos <= 0;
+        const nextBtn = document.getElementById("nextQuestionBtn");
+        nextBtn.disabled = pos >= filtered.length - 1;
+      } else {
+        singleNavBar.classList.add("hidden");
+        container.innerHTML = filtered.map((q) => buildQuestionCardHtml(q)).join("");
+      }
+    }
+
+    function renderNavigatorGrid() {
+      const grid = document.getElementById("questionNavigatorGrid");
+      const activeId = QUESTIONS[state.currentIndex].id;
+
+      grid.innerHTML = QUESTIONS.map((q) => {
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isCurrent = q.id === activeId;
+        let cls =
+          "h-9 rounded-xl text-xs font-bold transition flex items-center justify-center cursor-pointer ";
+        if (isAnswered) {
+          cls += "bg-indigo-600 text-white hover:bg-indigo-700 ";
+        } else {
+          cls += "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 ";
+        }
+        if (isCurrent) {
+          cls += "ring-2 ring-amber-500 ring-offset-1 dark:ring-offset-slate-900 ";
+        }
+        return `<button type="button" onclick="jumpToQuestion(${q.id})" class="${cls}">${q.id}</button>`;
+      }).join("");
+    }
+
+    function updateProgressUI() {
+      const answeredCount = Object.keys(state.answers).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      document.getElementById("answeredCountText").textContent = String(answeredCount);
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    function renderQuizUI() {
+      updateProgressUI();
+      renderQuestionsContainer();
+      renderNavigatorGrid();
+    }
+
+    // =========================================================================
+    // 7. SUBMISSION, SCORING & SUMMARY FOR TEACHER
+    // =========================================================================
+    function requestSubmitQuiz() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unanswered = QUESTIONS.length - answeredCount;
+      const warningBox = document.getElementById("submitWarningBanner");
+      const warningText = document.getElementById("submitWarningText");
+
+      if (unanswered > 0) {
+        warningText.textContent = `Masih ada ${unanswered} soal yang belum dijawab (${answeredCount}/50 terjawab). Soal yang kosong akan bernilai 0. Yakin ingin mengumpulkan sekarang?`;
+      } else {
+        warningText.textContent = "Semua 50 soal sudah terjawab! Klik 'Ya, Kumpulkan Sekarang' untuk melihat nilai dan pembahasan.";
+      }
+      warningBox.classList.remove("hidden");
+    }
+
+    function hideSubmitWarning() {
+      document.getElementById("submitWarningBanner").classList.add("hidden");
+    }
+
+    function calculateResults() {
+      let correctA = 0;
+      let correctB = 0;
+      let correctC = 0;
+
+      QUESTIONS.forEach((q) => {
+        const userAns = state.answers[q.id];
+        if (userAns && userAns === q.answer) {
+          if (q.part === "A") correctA += 1;
+          else if (q.part === "B") correctB += 1;
+          else if (q.part === "C") correctC += 1;
+        }
+      });
+
+      const totalCorrect = correctA + correctB + correctC;
+      const totalScore = totalCorrect * 2; // 2 points per question, max 100
+      return {
+        correctA,
+        scoreA: correctA * 2,
+        totalA: 17,
+        maxA: 34,
+        correctB,
+        scoreB: correctB * 2,
+        totalB: 17,
+        maxB: 34,
+        correctC,
+        scoreC: correctC * 2,
+        totalC: 16,
+        maxC: 32,
+        totalCorrect,
+        totalQuestions: QUESTIONS.length,
+        totalScore
+      };
+    }
+
+    function finalizeSubmission() {
+      stopTimer();
+      hideSubmitWarning();
+
+      const res = calculateResults();
+      document.getElementById("resultStudentName").textContent = state.studentName;
+      document.getElementById("resultStudentClass").textContent = state.studentClass;
+      document.getElementById("resultCorrectCount").textContent = String(res.totalCorrect);
+      document.getElementById("finalScoreText").textContent = String(res.totalScore);
+
+      let gradeLabel = "Perlu Latihan";
+      let gradeSub = "Ayo pelajari lagi materinya";
+      if (res.totalScore >= 90) {
+        gradeLabel = "Luar Biasa (A)";
+        gradeSub = "Pemahaman sangat mantap!";
+      } else if (res.totalScore >= 75) {
+        gradeLabel = "Baik Sekali (B)";
+        gradeSub = "Sudah menguasai materi dasar";
+      } else if (res.totalScore >= 60) {
+        gradeLabel = "Cukup Baik (C)";
+        gradeSub = "Tingkatkan lagi ketelitiannya";
+      }
+      document.getElementById("gradeBadgeText").textContent = gradeLabel;
+      document.getElementById("gradeSubText").textContent = gradeSub;
+
+      document.getElementById("scorePartA").textContent = String(res.scoreA);
+      document.getElementById("countPartA").textContent = `${res.correctA} dari ${res.totalA} benar`;
+
+      document.getElementById("scorePartB").textContent = String(res.scoreB);
+      document.getElementById("countPartB").textContent = `${res.correctB} dari ${res.totalB} benar`;
+
+      document.getElementById("scorePartC").textContent = String(res.scoreC);
+      document.getElementById("countPartC").textContent = `${res.correctC} dari ${res.totalC} benar`;
+
+      // Build plain-text summary for WhatsApp / Google Classroom
+      const summaryLines = [
+        "REKAP HASIL PSAS BAHASA INGGRIS KELAS X",
+        "Topik: Introducing Oneself & Others",
+        `Nama: ${state.studentName}`,
+        `Kelas: ${state.studentClass}`,
+        `Skor Akhir: ${res.totalScore}/100 (${res.totalCorrect}/${res.totalQuestions} benar)`,
+        `- Part A (Vocabulary): ${res.scoreA}/${res.maxA} (${res.correctA}/${res.totalA})`,
+        `- Part B (Expression): ${res.scoreB}/${res.maxB} (${res.correctB}/${res.totalB})`,
+        `- Part C (Conversation): ${res.scoreC}/${res.maxC} (${res.correctC}/${res.totalC})`
+      ];
+      state.lastSummaryText = summaryLines.join("\n");
+      document.getElementById("copyFeedbackBox").classList.add("hidden");
+
+      state.reviewFilter = "ALL";
+      updateReviewFilterButtons();
+      renderReviewList();
+      showScreen("result");
+    }
+
+    function setReviewFilter(filterType) {
+      state.reviewFilter = filterType;
+      updateReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll(".review-tab").forEach((btn) => {
+        const active = btn.getAttribute("data-review-filter") === state.reviewFilter;
+        btn.className = active
+          ? "review-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white cursor-pointer"
+          : "review-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 cursor-pointer";
+      });
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("reviewListContainer");
+      const filtered = QUESTIONS.filter((q) => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.answer;
+        if (state.reviewFilter === "CORRECT") return isCorrect;
+        if (state.reviewFilter === "WRONG") return !isCorrect;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center text-sm text-slate-500 dark:text-slate-400">Tidak ada soal untuk kategori filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((q) => {
+          const userAns = state.answers[q.id] || "-";
+          const isCorrect = state.answers[q.id] === q.answer;
+          const statusBadge = isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">✓ Benar (+2)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">✕ Kurang Tepat</span>`;
+
+          const userAnsText = userAns !== "-" ? `${userAns}. ${q.options[userAns]}` : "Tidak dijawab";
+          const correctAnsText = `${q.answer}. ${q.options[q.answer]}`;
+
+          return `
+            <div class="p-4 rounded-2xl border ${
+              isCorrect
+                ? "border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-emerald-950/15"
+                : "border-rose-200/80 dark:border-rose-900/60 bg-rose-50/30 dark:bg-rose-950/15"
+            }">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-extrabold text-sm text-slate-900 dark:text-white">No. ${q.id}</span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(q.partLabel)}</span>
+                </div>
+                ${statusBadge}
+              </div>
+              <p class="text-sm font-semibold text-slate-800 dark:text-slate-100 mb-2">${escapeHtml(q.prompt)}</p>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5 text-xs">
+                <span class="${isCorrect ? "text-emerald-700 dark:text-emerald-300 font-semibold" : "text-rose-700 dark:text-rose-300 font-semibold"}">
+                  Jawaban kamu: ${escapeHtml(userAnsText)}
+                </span>
+                <span class="text-emerald-700 dark:text-emerald-300 font-bold">
+                  Kunci jawaban: ${escapeHtml(correctAnsText)}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function copySummaryForTeacher() {
+      const text = state.lastSummaryText || "";
+      if (!text) return;
+
+      const onSuccess = () => {
+        const feedback = document.getElementById("copyFeedbackBox");
+        feedback.classList.remove("hidden");
+        const label = document.getElementById("copySummaryLabel");
+        const oldText = label.textContent;
+        label.textContent = "Tersalin!";
+        setTimeout(() => {
+          label.textContent = oldText;
+        }, 2000);
+      };
+
+      // Use execCommand fallback alongside navigator.clipboard for broad iFrame/browser support
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+          fallbackCopyText(text, onSuccess);
+        });
+      } else {
+        fallbackCopyText(text, onSuccess);
+      }
+    }
+
+    function fallbackCopyText(text, onSuccess) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        onSuccess();
+      } catch (err) {
+        const feedback = document.getElementById("copyFeedbackBox");
+        feedback.classList.remove("hidden");
+        feedback.textContent = text;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function retakeQuiz() {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.sectionFilter = "ALL";
+      state.remainingSeconds = TOTAL_SECONDS;
+      startTimer();
+      showScreen("quiz");
+      renderQuizUI();
+    }
+
+    // =========================================================================
+    // 8. TEACHER MODE / ANSWER KEY VIEW
+    // =========================================================================
+    function handleTeacherModeClick() {
+      if (state.screen === "teacher") {
+        exitTeacherMode();
+        return;
+      }
+      state.previousScreenBeforeTeacher = state.screen;
+      document.getElementById("teacherPinInput").value = "";
+      document.getElementById("pinErrorMsg").classList.add("hidden");
+      document.getElementById("teacherPinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("teacherPinInput").focus(), 50);
+    }
+
+    function closeTeacherPinModal() {
+      document.getElementById("teacherPinModal").classList.add("hidden");
+    }
+
+    function verifyTeacherPin(event) {
+      event.preventDefault();
+      const entered = document.getElementById("teacherPinInput").value.trim();
+      if (entered === TEACHER_PIN) {
+        closeTeacherPinModal();
+        renderTeacherAnswerKey();
+        showScreen("teacher");
+      } else {
+        document.getElementById("pinErrorMsg").classList.remove("hidden");
+      }
+    }
+
+    function exitTeacherMode() {
+      showScreen(state.previousScreenBeforeTeacher || "start");
+    }
+
+    function renderTeacherAnswerKey() {
+      const container = document.getElementById("teacherKeyContainer");
+      const sections = [
+        { key: "A", title: "Part A: Vocabulary (Questions 1–17)" },
+        { key: "B", title: "Part B: Expression (Questions 18–34)" },
+        { key: "C", title: "Part C: Conversation (Questions 35–50)" }
+      ];
+
+      container.innerHTML = sections
+        .map((sec) => {
+          const items = QUESTIONS.filter((q) => q.part === sec.key);
+          const rowsHtml = items
+            .map((q) => {
+              const correctText = q.options[q.answer];
+              return `
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Soal #${q.id}</div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white mt-0.5">${escapeHtml(q.prompt)}</p>
+                    <p class="text-xs text-emerald-700 dark:text-emerald-300 font-bold mt-1.5">
+                      Jawaban Benar: ${q.answer}. ${escapeHtml(correctText)}
+                    </p>
+                  </div>
+                  <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    ${q.answer}
+                  </span>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+              <h3 class="text-base font-extrabold text-slate-900 dark:text-white mb-4">${escapeHtml(sec.title)}</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${rowsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // =========================================================================
+    // 9. UTILITY ESCAPING & BOOTSTRAP
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      showScreen("start");
+    });
+  </script>
+</body>
+</html>
